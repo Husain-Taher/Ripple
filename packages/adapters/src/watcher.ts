@@ -13,6 +13,29 @@ export interface WatchHandle {
   flush: () => void;
 }
 
+function detectCode(el: HTMLElement): boolean {
+  return Boolean(el.querySelector('pre, code'));
+}
+
+function detectReasoning(el: HTMLElement): boolean {
+  return Boolean(
+    el.querySelector(
+      'details, [class*="thinking" i], [class*="reason" i], [data-testid*="thought" i]',
+    ),
+  );
+}
+
+function readActiveComposerLength(): number {
+  const el = document.querySelector<HTMLElement>(
+    '#prompt-textarea, textarea, [contenteditable="true"][role="textbox"], [contenteditable="true"]',
+  );
+  if (!el) return 0;
+  if (el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement) {
+    return el.value.trim().length;
+  }
+  return (el.innerText ?? el.textContent ?? '').trim().length;
+}
+
 /**
  * Observes an AI chat page for finished assistant replies.
  * Never counts pre-existing history and requires at least one user send
@@ -24,6 +47,8 @@ export function watch(adapter: SiteAdapter, callbacks: WatchCallbacks): WatchHan
   );
   let initialUserCount = adapter.userMessageCount();
   let userSentSinceNav = false;
+  let lastCapturedPromptChars = 0;
+  let lastHref = typeof location !== 'undefined' ? location.href : '';
   let lastHealthy: boolean | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -37,6 +62,11 @@ export function watch(adapter: SiteAdapter, callbacks: WatchCallbacks): WatchHan
   };
 
   const check = () => {
+    if (typeof location !== 'undefined' && location.href !== lastHref) {
+      lastHref = location.href;
+      initialUserCount = Math.min(initialUserCount, adapter.userMessageCount());
+    }
+
     if (!checkHealth()) return;
 
     const currentUserCount = adapter.userMessageCount();
@@ -50,7 +80,6 @@ export function watch(adapter: SiteAdapter, callbacks: WatchCallbacks): WatchHan
     }
 
     if (!userSentSinceNav) {
-      // Old conversation loaded without a new user send: mark as seen, do not count.
       adapter.replies().forEach((el, idx) => {
         seen.add(adapter.replyKey(el, idx));
       });
@@ -59,6 +88,11 @@ export function watch(adapter: SiteAdapter, callbacks: WatchCallbacks): WatchHan
     }
 
     const replies = adapter.replies();
+    const domPromptLen = adapter.lastUserText().length;
+    const charsIn = domPromptLen > 0 ? domPromptLen : lastCapturedPromptChars;
+    const domain =
+      typeof location !== 'undefined' && location.hostname ? location.hostname : undefined;
+
     replies.forEach((el, idx) => {
       const key = adapter.replyKey(el, idx);
       if (seen.has(key)) return;
@@ -67,13 +101,17 @@ export function watch(adapter: SiteAdapter, callbacks: WatchCallbacks): WatchHan
 
       seen.add(key);
       callbacks.onInteraction({
-        id: `${adapter.provider}:${key}`,
+        id: `${adapter.provider}:${domain ?? 'local'}:${key}`,
         time: Date.now(),
         provider: adapter.provider,
         model: adapter.model(),
-        charsIn: adapter.lastUserText().length,
+        charsIn,
         charsOut,
         source: 'browser',
+        ...(domain ? { domain } : {}),
+        hasCode: detectCode(el),
+        hasReasoning: detectReasoning(el),
+        turnCount: Math.max(1, currentUserCount),
       });
     });
   };
@@ -83,9 +121,28 @@ export function watch(adapter: SiteAdapter, callbacks: WatchCallbacks): WatchHan
     timer = setTimeout(check, 1500);
   };
 
-  const onSubmitOrSend = () => {
+  const markSent = () => {
+    const len = readActiveComposerLength();
+    if (len > 0) lastCapturedPromptChars = len;
     userSentSinceNav = true;
     schedule();
+  };
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      markSent();
+    }
+  };
+
+  const onClick = (e: MouseEvent) => {
+    const target = e.target as Element | null;
+    if (
+      target?.closest(
+        'button[data-testid="send-button"], button[aria-label*="Send" i], button[type="submit"]',
+      )
+    ) {
+      markSent();
+    }
   };
 
   const observer = new MutationObserver(schedule);
@@ -95,14 +152,18 @@ export function watch(adapter: SiteAdapter, callbacks: WatchCallbacks): WatchHan
     characterData: true,
   });
 
-  document.addEventListener('submit', onSubmitOrSend, true);
+  document.addEventListener('submit', markSent, true);
+  document.addEventListener('keydown', onKeyDown, true);
+  document.addEventListener('click', onClick, true);
   checkHealth();
 
   return {
     stop: () => {
       if (timer !== undefined) clearTimeout(timer);
       observer.disconnect();
-      document.removeEventListener('submit', onSubmitOrSend, true);
+      document.removeEventListener('submit', markSent, true);
+      document.removeEventListener('keydown', onKeyDown, true);
+      document.removeEventListener('click', onClick, true);
     },
     flush: check,
   };

@@ -16,7 +16,7 @@ describe('Unified Ripple app', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Watch a reply drop' }));
     expect(screen.getByText('Water · teaspoon')).toBeTruthy();
-    expect(screen.getByText('2 min')).toBeTruthy();
+    expect(screen.getByText('1 min')).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Extension' }));
     expect(screen.getByText('Browser Extension')).toBeTruthy();

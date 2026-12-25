@@ -80,7 +80,7 @@ describe('@ripple/adapters chatgptAdapter & watcher', () => {
     expect(onInteraction).toHaveBeenCalledTimes(1);
     expect(onInteraction).toHaveBeenCalledWith(
       expect.objectContaining({
-        id: 'chatgpt:a2',
+        id: 'chatgpt:localhost:a2',
         provider: 'chatgpt',
         model: 'GPT-4o',
         charsIn: 'Explain tides briefly'.length,
@@ -89,6 +89,25 @@ describe('@ripple/adapters chatgptAdapter & watcher', () => {
     );
 
     // Flushing again does not double count
+    handle.flush();
+    expect(onInteraction).toHaveBeenCalledTimes(1);
+    handle.stop();
+  });
+
+  it('detects Enter key send and article[data-turn="assistant"] replies', () => {
+    document.body.innerHTML = `<main><div contenteditable="true" id="prompt-textarea"></div></main>`;
+    const onInteraction = vi.fn();
+    const handle = watch(chatgptAdapter, { onInteraction });
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+
+    const main = document.querySelector('main')!;
+    const turn = document.createElement('article');
+    turn.setAttribute('data-turn', 'assistant');
+    turn.setAttribute('data-testid', 'conversation-turn-2');
+    turn.textContent = 'Here is a short answer.';
+    main.appendChild(turn);
+
     handle.flush();
     expect(onInteraction).toHaveBeenCalledTimes(1);
     handle.stop();

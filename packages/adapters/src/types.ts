@@ -1,7 +1,7 @@
 import type { Provider } from '@ripple/schema';
 
 export interface SiteAdapter {
-  provider: Extract<Provider, 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'copilot'>;
+  provider: Provider;
   /** Assistant message elements currently on the page. */
   replies(root?: ParentNode): HTMLElement[];
   /** Length/text of the latest user prompt (measured for length only, never stored). */

@@ -36,6 +36,10 @@ export const Interaction = z.object({
   tokensIn: z.number().int().nonnegative().optional(),
   tokensOut: z.number().int().nonnegative().optional(),
   source: InteractionSource.default('browser'),
+  domain: z.string().optional(),
+  hasReasoning: z.boolean().optional(),
+  hasCode: z.boolean().optional(),
+  turnCount: z.number().int().nonnegative().optional(),
 });
 
 export const Footprint = Interaction.extend({

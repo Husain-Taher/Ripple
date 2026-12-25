@@ -12,6 +12,11 @@ export default defineConfig({
       'https://gemini.google.com/*',
       'https://www.perplexity.ai/*',
       'https://copilot.microsoft.com/*',
+      'https://chat.deepseek.com/*',
+      'https://grok.com/*',
+      'https://chat.mistral.ai/*',
+      'https://poe.com/*',
+      'https://*/*',
     ],
   },
 });

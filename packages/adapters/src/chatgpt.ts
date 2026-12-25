@@ -8,25 +8,31 @@ export const chatgptAdapter: SiteAdapter = {
   provider: 'chatgpt',
 
   replies(root: ParentNode = document): HTMLElement[] {
-    return Array.from(
+    const byRole = Array.from(
       root.querySelectorAll<HTMLElement>('[data-message-author-role="assistant"]'),
     );
+    if (byRole.length > 0) return byRole;
+    return Array.from(root.querySelectorAll<HTMLElement>('article[data-turn="assistant"]'));
   },
 
   lastUserText(root: ParentNode = document): string {
-    const userMessages = root.querySelectorAll<HTMLElement>('[data-message-author-role="user"]');
+    const userMessages = root.querySelectorAll<HTMLElement>(
+      '[data-message-author-role="user"], article[data-turn="user"]',
+    );
     const last = userMessages.item(userMessages.length - 1);
     return (last?.innerText ?? last?.textContent ?? '').trim();
   },
 
   userMessageCount(root: ParentNode = document): number {
-    return root.querySelectorAll('[data-message-author-role="user"]').length;
+    const byRole = root.querySelectorAll('[data-message-author-role="user"]').length;
+    if (byRole > 0) return byRole;
+    return root.querySelectorAll('article[data-turn="user"]').length;
   },
 
   isStreaming(root: ParentNode = document): boolean {
     return Boolean(
       root.querySelector(
-        'button[data-testid="stop-button"], button[aria-label*="Stop streaming" i], .result-streaming',
+        'button[data-testid="stop-button"], button[aria-label*="Stop streaming" i], button[aria-label*="Stop generating" i], .result-streaming',
       ),
     );
   },
@@ -49,12 +55,15 @@ export const chatgptAdapter: SiteAdapter = {
   },
 
   healthy(root: ParentNode = document): boolean {
-    // Either a composer or existing conversation messages must be present.
     const hasComposer = Boolean(
-      root.querySelector('#prompt-textarea, textarea[name="prompt-textarea"], form textarea'),
+      root.querySelector(
+        '#prompt-textarea, [contenteditable="true"][id="prompt-textarea"], textarea[name="prompt-textarea"], form textarea',
+      ),
     );
     const hasMessages =
-      root.querySelectorAll('[data-message-author-role]').length > 0;
+      root.querySelectorAll(
+        '[data-message-author-role], article[data-turn="assistant"], article[data-turn="user"]',
+      ).length > 0;
     return hasComposer || hasMessages;
   },
 };

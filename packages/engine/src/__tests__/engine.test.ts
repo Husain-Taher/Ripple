@@ -60,4 +60,18 @@ describe('@ripple/engine', () => {
     expect(fp.basis).toBe('rough');
     expect(fp.energyWh.likely).toBeCloseTo(0.3 * 5);
   });
+
+  it('scales estimates with user activity (reasoning, code, and conversation depth)', () => {
+    const simple = estimate({ ...base, charsOut: 600, turnCount: 1 });
+    const complex = estimate({
+      ...base,
+      charsOut: 600,
+      turnCount: 12,
+      hasReasoning: true,
+      hasCode: true,
+    });
+    expect(complex.energyWh.likely).toBeGreaterThan(simple.energyWh.likely);
+    expect(complex.energyWh.low).toBeLessThanOrEqual(complex.energyWh.likely);
+    expect(complex.energyWh.likely).toBeLessThanOrEqual(complex.energyWh.high);
+  });
 });
