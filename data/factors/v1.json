@@ -1,0 +1,25 @@
+{
+  "version": "2026.12.1",
+  "largeOutputChars": 6000,
+  "mediumOutputChars": 1500,
+  "providers": {
+    "chatgpt": {
+      "basis": "provider",
+      "energyWh": [0.17, 0.33, 2.7],
+      "waterMl": [0.46, 0.91, 12],
+      "carbonG": [0.08, 0.15, 1.2]
+    },
+    "gemini": {
+      "basis": "provider",
+      "energyWh": [0.12, 0.24, 2.0],
+      "waterMl": [0.13, 0.26, 2.2],
+      "carbonG": [0.015, 0.03, 0.25]
+    },
+    "other": {
+      "basis": "rough",
+      "energyWh": [0.1, 0.3, 3.0],
+      "waterMl": [0.1, 0.9, 12],
+      "carbonG": [0.03, 0.15, 1.3]
+    }
+  }
+}

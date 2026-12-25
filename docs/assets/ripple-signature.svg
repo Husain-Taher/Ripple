@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" width="860" height="230" role="img" aria-label="User interacting with AI models, sending length-only estimates to Ripple's Glass, Lamp, and Leaf">
+  <defs>
+    <style>
+      .bg { fill: #0E1E2A; }
+      .panel { fill: #152A3A; stroke: rgba(232,241,242,0.16); stroke-width: 1.5; }
+      .bubble-user { fill: #1E3A50; stroke: rgba(91,182,240,0.35); stroke-width: 1.2; }
+      .bubble-ai { fill: #102433; stroke: rgba(232,241,242,0.18); stroke-width: 1.2; }
+      .ink { stroke: #E8F1F2; }
+      .muted { fill: #9FB3BE; font-family: system-ui, -apple-system, sans-serif; }
+      .title { fill: #E8F1F2; font-family: system-ui, -apple-system, sans-serif; font-weight: 700; }
+      .text-val { fill: #E8F1F2; font-family: system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 700; text-anchor: middle; }
+      .text-lbl { fill: #9FB3BE; font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; text-anchor: middle; }
+
+      @keyframes replyStream {
+        0%, 10% { width: 14px; opacity: 0.4; }
+        30%, 90% { width: 132px; opacity: 1; }
+        100% { width: 14px; opacity: 0.4; }
+      }
+      @keyframes replyStreamShort {
+        0%, 14% { width: 10px; opacity: 0.35; }
+        34%, 90% { width: 96px; opacity: 1; }
+        100% { width: 10px; opacity: 0.35; }
+      }
+      @keyframes pulseTravel {
+        0%, 22% { transform: translateX(0px); opacity: 0; }
+        30% { opacity: 1; }
+        46% { transform: translateX(52px); opacity: 1; }
+        52%, 100% { transform: translateX(58px); opacity: 0; }
+      }
+      @keyframes dropFall {
+        0%, 38% { transform: translateY(-6px); opacity: 0; }
+        46% { opacity: 1; }
+        64% { transform: translateY(34px); opacity: 1; }
+        72%, 100% { transform: translateY(40px); opacity: 0; }
+      }
+      @keyframes waterFill {
+        0%, 42% { y: 106px; height: 8px; }
+        66%, 90% { y: 70px; height: 44px; }
+        100% { y: 106px; height: 8px; }
+      }
+      @keyframes waterBand {
+        0%, 42% { y: 98px; height: 8px; }
+        66%, 90% { y: 48px; height: 22px; }
+        100% { y: 98px; height: 8px; }
+      }
+      @keyframes lampGlow {
+        0%, 42% { opacity: 0.14; transform: scale(0.92); }
+        66%, 90% { opacity: 0.88; transform: scale(1.06); }
+        100% { opacity: 0.14; transform: scale(0.92); }
+      }
+      @keyframes bulbFill {
+        0%, 42% { fill-opacity: 0.12; }
+        66%, 90% { fill-opacity: 0.88; }
+        100% { fill-opacity: 0.12; }
+      }
+      @keyframes leafShade {
+        0%, 42% { fill-opacity: 0.12; }
+        66%, 90% { fill-opacity: 0.78; }
+        100% { fill-opacity: 0.12; }
+      }
+
+      .anim-stream-1 { animation: replyStream 4.2s ease-out infinite; }
+      .anim-stream-2 { animation: replyStreamShort 4.2s ease-out infinite; }
+      .anim-pulse { animation: pulseTravel 4.2s ease-in-out infinite; }
+      .anim-drop { animation: dropFall 4.2s ease-in-out infinite; }
+      .anim-water { animation: waterFill 4.2s ease-out infinite; }
+      .anim-band { animation: waterBand 4.2s ease-out infinite; }
+      .anim-halo { transform-origin: 575px 72px; animation: lampGlow 4.2s ease-in-out infinite; }
+      .anim-bulb { animation: bulbFill 4.2s ease-in-out infinite; }
+      .anim-leaf { animation: leafShade 4.2s ease-in-out infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .anim-stream-1, .anim-stream-2, .anim-pulse, .anim-drop,
+        .anim-water, .anim-band, .anim-halo, .anim-bulb, .anim-leaf { animation: none; }
+      }
+    </style>
+    <clipPath id="glass-clip">
+      <path d="M367 48 L423 48 L416 128 Q415 132 411 132 L379 132 Q375 132 374 128 Z" />
+    </clipPath>
+  </defs>
+
+  <rect class="bg" width="860" height="230" rx="18" />
+
+  <!-- LEFT: User <-> AI Chat Card -->
+  <rect class="panel" x="16" y="16" width="246" height="198" rx="14" />
+  <text class="title" x="32" y="40" font-size="13">AI Conversation</text>
+  <text class="muted" x="32" y="56" font-size="10.5">ChatGPT · Claude · Gemini</text>
+
+  <!-- User prompt bubble -->
+  <rect class="bubble-user" x="72" y="70" width="174" height="36" rx="10" />
+  <text class="muted" x="84" y="85" font-size="10" font-weight="700">You</text>
+  <rect x="84" y="92" width="116" height="5" rx="2.5" fill="#E8F1F2" opacity="0.75" />
+
+  <!-- AI reply bubble (streaming) -->
+  <rect class="bubble-ai" x="32" y="116" width="184" height="52" rx="10" />
+  <text class="muted" x="44" y="132" font-size="10" font-weight="700">AI Reply</text>
+  <rect class="anim-stream-1" x="44" y="140" width="132" height="5" rx="2.5" fill="#5BB6F0" />
+  <rect class="anim-stream-2" x="44" y="151" width="96" height="5" rx="2.5" fill="#9FB3BE" opacity="0.7" />
+
+  <text class="muted" x="32" y="196" font-size="10.5">Length measured · No text stored</text>
+
+  <!-- CONNECTOR: Length-only pulse -->
+  <line x1="270" y1="115" x2="328" y2="115" stroke="rgba(232,241,242,0.28)" stroke-width="2" stroke-dasharray="4 4" />
+  <polygon points="326,110 336,115 326,120" fill="#5BB6F0" />
+  <circle class="anim-pulse" cx="272" cy="115" r="4.5" fill="#5BB6F0" />
+  <text class="muted" x="303" y="102" font-size="9.5" text-anchor="middle">length</text>
+
+  <!-- RIGHT: Signature Objects Card -->
+  <rect class="panel" x="342" y="16" width="502" height="198" rx="14" />
+
+  <!-- GLASS (Water) -->
+  <g transform="translate(30, 14)">
+    <path class="anim-drop" d="M395 20 C395 20 400 27 400 31 C400 33.8 397.8 36 395 36 C392.2 36 390 33.8 390 31 C390 27 395 20 395 20 Z" fill="#5BB6F0" />
+    <g clip-path="url(#glass-clip)">
+      <rect class="anim-band" x="361" y="48" width="68" height="22" fill="#5BB6F0" fill-opacity="0.28" />
+      <rect class="anim-water" x="361" y="70" width="68" height="64" fill="#5BB6F0" />
+    </g>
+    <path class="ink" d="M365 46 L425 46 L417.5 128.5 Q416.8 134 411 134 L379 134 Q373.2 134 372.5 128.5 Z" fill="none" stroke-width="2.8" stroke-linejoin="round" />
+    <ellipse class="ink" cx="395" cy="46" rx="30" ry="3.5" fill="none" stroke-width="2" opacity="0.7" />
+    <text class="text-val" x="395" y="164">12 mL</text>
+    <text class="text-lbl" x="395" y="182">Water · small cup</text>
+  </g>
+
+  <!-- LAMP (Energy) -->
+  <g transform="translate(18, 14)">
+    <circle class="anim-halo" cx="575" cy="72" r="36" fill="#FFC845" fill-opacity="0.28" />
+    <path class="ink anim-bulb" d="M575 42 C559 42 549 53 549 67 C549 77 555 84 560 90 C562 93 563 97 563 100 L587 100 C587 97 588 93 590 90 C595 84 601 77 601 67 C601 53 591 42 575 42 Z" fill="#FFC845" stroke-width="2.8" stroke-linejoin="round" />
+    <path class="ink" d="M567 100 L567 80 L571 74 L575 80 L579 74 L583 80 L583 100" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <rect class="ink" x="563" y="102" width="24" height="7" rx="3" fill="none" stroke-width="2.4" />
+    <rect class="ink" x="565" y="111" width="20" height="6" rx="3" fill="none" stroke-width="2.4" />
+    <path class="ink" d="M570 120 L580 120" fill="none" stroke-width="2.8" stroke-linecap="round" />
+    <text class="text-val" x="575" y="164">8 min</text>
+    <text class="text-lbl" x="575" y="182">Energy (10 W LED)</text>
+  </g>
+
+  <!-- LEAF (Carbon) -->
+  <g transform="translate(8, 14)">
+    <path class="ink anim-leaf" d="M778 46 C742 46 718 68 718 98 C718 106 720 112 724 116 C728 120 734 122 742 122 C772 122 784 94 778 46 Z" fill="#6FCB9F" stroke-width="2.8" stroke-linejoin="round" />
+    <path class="ink" d="M714 126 C726 112 744 90 772 54" fill="none" stroke-width="2.6" stroke-linecap="round" />
+    <path class="ink" d="M738 98 L736 82 M752 82 L748 68 M750 86 L764 88" fill="none" stroke-width="2" stroke-linecap="round" />
+    <text class="text-val" x="750" y="164">2 g</text>
+    <text class="text-lbl" x="750" y="182">Carbon</text>
+  </g>
+</svg>

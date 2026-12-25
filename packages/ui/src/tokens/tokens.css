@@ -1,0 +1,66 @@
+@import '@fontsource/bricolage-grotesque/500.css';
+@import '@fontsource/bricolage-grotesque/600.css';
+@import '@fontsource/bricolage-grotesque/700.css';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+
+:root,
+[data-theme='light'] {
+  --ripple-surface: #f3f7f7;
+  --ripple-surface-elevated: #ffffff;
+  --ripple-ink: #102b3f;
+  --ripple-ink-muted: #4a6273;
+  --ripple-border: rgba(16, 43, 63, 0.14);
+
+  --ripple-water: #1677c8;
+  --ripple-water-ink: #ffffff;
+  --ripple-water-band: rgba(22, 119, 200, 0.22);
+  --ripple-lamp: #e9a400;
+  --ripple-lamp-glow: rgba(233, 164, 0, 0.28);
+  --ripple-leaf: #2f7d5b;
+  --ripple-leaf-tint: rgba(47, 125, 91, 0.18);
+
+  --ripple-font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --ripple-font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+
+  --ripple-drop-ms: 650ms;
+  --ripple-warm-ms: 450ms;
+  --ripple-panel-ms: 250ms;
+}
+
+[data-theme='dark'] {
+  --ripple-surface: #0e1e2a;
+  --ripple-surface-elevated: #152a3a;
+  --ripple-ink: #e8f1f2;
+  --ripple-ink-muted: #9fb3be;
+  --ripple-border: rgba(232, 241, 242, 0.16);
+
+  --ripple-water: #5bb6f0;
+  --ripple-water-ink: #0e1e2a;
+  --ripple-water-band: rgba(91, 182, 240, 0.26);
+  --ripple-lamp: #ffc845;
+  --ripple-lamp-glow: rgba(255, 200, 69, 0.3);
+  --ripple-leaf: #6fcb9f;
+  --ripple-leaf-tint: rgba(111, 203, 159, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-theme='light'],
+  [data-theme='dark'] {
+    --ripple-drop-ms: 180ms;
+    --ripple-warm-ms: 180ms;
+    --ripple-panel-ms: 180ms;
+  }
+}
+
+.ripple-root {
+  background-color: var(--ripple-surface);
+  color: var(--ripple-ink);
+  font-family: var(--ripple-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ripple-display {
+  font-family: var(--ripple-font-display);
+}

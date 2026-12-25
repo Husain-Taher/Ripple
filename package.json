@@ -1,0 +1,22 @@
+{
+  "name": "ripple",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Every AI reply uses something real. Ripple lets anyone see it in three seconds.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File ./start.ps1",
+    "storybook": "npm run storybook --workspace=@ripple/ui",
+    "build-storybook": "npm run build-storybook --workspace=@ripple/ui",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "deploy:web": "npm run build --workspace=@ripple/web && npx wrangler pages deploy apps/web/dist --project-name ripple"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

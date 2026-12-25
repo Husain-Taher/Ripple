@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    ".wxt/wxt.d.ts",
+    "wxt.config.ts",
+    "lib/**/*.ts",
+    "lib/**/*.tsx",
+    "entrypoints/**/*.ts",
+    "entrypoints/**/*.tsx"
+  ]
+}
